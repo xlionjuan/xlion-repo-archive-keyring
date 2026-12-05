@@ -24,13 +24,13 @@ It will installed at `/usr/share/keyrings/xlion-repo.pgp`
 ### Fedora/RHEL and its vairent
 
 ```sh
-sudo dnf install -y jq && url=$(curl -s https://api.github.com/repos/xlionjuan/xlion-repo-archive-keyring/releases/latest | jq -r '.assets[] | select(.name | endswith(".rpm")) | .browser_download_url') && tmpfile="/tmp/$(basename "$url")" && curl -L "$url" -o "$tmpfile" && sudo rpm -Uvh "$tmpfile"
+sudo dnf install -y jq && url=$(curl -s https://api.github.com/repos/xlionjuan/xlion-repo-archive-keyring/releases/latest | jq -r '.assets[] | select(.name | endswith(".rpm")) | .browser_download_url') && tmpfile="/tmp/$(basename "$url")" && curl -L "$url" -o "$tmpfile" && sudo rpm -Uvh --nosignature "$tmpfile"
 ```
 
 ### openSUSE
 
 ```sh
-sudo zypper install -y jq && url=$(curl -s https://api.github.com/repos/xlionjuan/xlion-repo-archive-keyring/releases/latest | jq -r '.assets[] | select(.name | endswith(".rpm")) | .browser_download_url') && tmpfile="/tmp/$(basename "$url")" && curl -L "$url" -o "$tmpfile" && sudo rpm -Uvh "$tmpfile"
+sudo zypper install -y jq && url=$(curl -s https://api.github.com/repos/xlionjuan/xlion-repo-archive-keyring/releases/latest | jq -r '.assets[] | select(.name | endswith(".rpm")) | .browser_download_url') && tmpfile="/tmp/$(basename "$url")" && curl -L "$url" -o "$tmpfile" && sudo rpm -Uvh --nosignature "$tmpfile"
 ```
 
 Use the following key URL in the RPM repository configuration:
