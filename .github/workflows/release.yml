@@ -47,9 +47,9 @@ jobs:
             printf '%s\n' "$RPM_SIGNING_PRIVATE_KEY" | sq --home "$sign_dir/sq" --batch key import -
             fingerprint=$(sq --home "$sign_dir/sq" cert export --all | sq keyring list - | awk 'NR == 1 {print $2}')
             rpmsign --define '_openpgp_sign sq' \
-              --define '_openpgp_sign_id $fingerprint' \
+              --define "_openpgp_sign_id $fingerprint" \
               --define "_sq_path $sign_dir/sq" \
-              --define "_sq_sign_cmd_extra_args --batch\
+              --define '_sq_sign_cmd_extra_args --batch' \
               --addsign xlion-repo-archive-keyring-*.noarch.rpm
 
         - name: GitHub Attestations for binaries
