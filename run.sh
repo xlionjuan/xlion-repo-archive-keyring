@@ -22,6 +22,6 @@ rm -r debian/.debhelper
 rm debian/debhelper-build-stamp
 rm debian/files
 rm debian/*.substvars
-rm debian/*.php
+rm debian/*.pgp
 rm pubkeys/merged.asc
 rm -r debian/xlion-repo-archive-keyring
