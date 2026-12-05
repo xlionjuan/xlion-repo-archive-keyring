@@ -4,7 +4,7 @@ set -ouex pipefail
 
 echo "Merging keys..."
 cat pubkeys/*.asc > pubkeys/merged.asc
-gpg --dearmor --output debian/xlion-repo.gpg pubkeys/merged.asc
+gpg --dearmor --output debian/xlion-repo.pgp pubkeys/merged.asc
 
 echo ""
 echo ""
@@ -22,6 +22,6 @@ rm -r debian/.debhelper
 rm debian/debhelper-build-stamp
 rm debian/files
 rm debian/*.substvars
-rm debian/*.gpg
+rm debian/*.php
 rm pubkeys/merged.asc
 rm -r debian/xlion-repo-archive-keyring

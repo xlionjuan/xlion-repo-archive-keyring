@@ -1,3 +1,9 @@
+xlion-repo-archive-keyring (1.3.0) main; urgency=medium
+
+  * Moved the `.gpg` extension to `.pgp` to align latest Debian standards, And will symlink the old `.gpg` to `.pgp`.
+
+ -- Shihfu Juan <xlion@xlion.tw>  Sat, 05 Dec 2026 22:43:03 +0800
+
 xlion-repo-archive-keyring (1.2.3) main; urgency=medium
 
   * Just a CI maintaince update
