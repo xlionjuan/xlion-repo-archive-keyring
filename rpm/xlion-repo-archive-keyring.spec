@@ -1,3 +1,4 @@
+%global _docdir_fmt %{name}
 Name:           xlion-repo-archive-keyring
 Version:        %{keyring_version}
 Release:        1
