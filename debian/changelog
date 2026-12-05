@@ -1,3 +1,9 @@
+xlion-repo-archive-keyring (1.2.3) main; urgency=medium
+
+  * Just a CI maintaince update
+
+ -- Shihfu Juan <xlion@xlion.tw>  Sat, 05 Dec 2026 20:38:59 +0800
+
 xlion-repo-archive-keyring (1.2.2) main; urgency=medium
 
   * Just a CI maintaince update
