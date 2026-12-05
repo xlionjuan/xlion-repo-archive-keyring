@@ -1,3 +1,9 @@
+xlion-repo-archive-keyring (1.4.0) main; urgency=medium
+
+  * Added keyring package for rpm
+
+ -- Shihfu Juan <xlion@xlion.tw>  Sat, 05 Dec 2026 23:58:03 +0800
+
 xlion-repo-archive-keyring (1.3.0) main; urgency=medium
 
   * Moved the `.gpg` extension to `.pgp` to align latest Debian standards, And will symlink the old `.gpg` to `.pgp`.

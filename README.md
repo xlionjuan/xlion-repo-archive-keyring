@@ -13,8 +13,28 @@ gh attestation verify --owner xlionjuan --predicate-type 'https://in-toto.io/att
 
 One line install command, `jq` is required.
 
+### Debian/Ubuntu and its varient 
+
 ```sh
 sudo apt-get update && sudo apt-get install -y jq && url=$(curl -s https://api.github.com/repos/xlionjuan/xlion-repo-archive-keyring/releases/latest | jq -r '.assets[] | select(.name | endswith(".deb")) | .browser_download_url') && tmpfile="/tmp/$(basename "$url")" && curl -L "$url" -o "$tmpfile" && sudo dpkg -i "$tmpfile"
+```
+
+### Fedora/RHEL and its vairent
+
+```sh
+sudo dnf install -y jq && url=$(curl -s https://api.github.com/repos/xlionjuan/xlion-repo-archive-keyring/releases/latest | jq -r '.assets[] | select(.name | endswith(".rpm")) | .browser_download_url') && tmpfile="/tmp/$(basename "$url")" && curl -L "$url" -o "$tmpfile" && sudo rpm -Uvh "$tmpfile"
+```
+
+### openSUSE
+
+```sh
+sudo zypper install -y jq && url=$(curl -s https://api.github.com/repos/xlionjuan/xlion-repo-archive-keyring/releases/latest | jq -r '.assets[] | select(.name | endswith(".rpm")) | .browser_download_url') && tmpfile="/tmp/$(basename "$url")" && curl -L "$url" -o "$tmpfile" && sudo rpm -Uvh "$tmpfile"
+```
+
+Use the following key URL in the repository configuration:
+
+```ini
+gpgkey=file:///usr/share/pki/rpm-gpg/RPM-GPG-KEY-xlion
 ```
 
 ## Keys
@@ -54,6 +74,34 @@ Run
 
 ```
 ./run.sh
+```
+
+### Build RPM
+
+On Debian or Ubuntu:
+
+```sh
+sudo apt install rpm
+```
+
+On Fedora/RHEL or openSUSE/SUSE, install `rpm-build` using `dnf` or `zypper`.
+
+```sh
+./rpm/build.sh
+```
+
+The RPM version is taken from `debian/changelog`. The build produces a v4
+`noarch` RPM containing all `pubkeys/*.asc` in a single ASCII-armored file at
+`/usr/share/pki/rpm-gpg/RPM-GPG-KEY-xlion`.
+
+To sign it locally with the existing RSA primary key:
+
+```sh
+export GPG_TTY=$(tty)
+rpmsign --define '_openpgp_sign gpg' \
+    --define '_gpg_name 1521F21900DB320195AFA3582BE833611FF60389!' \
+    --define '_gpg_digest_algo sha256' \
+    --addsign xlion-repo-archive-keyring-*.noarch.rpm
 ```
 
 ## Build your own keyring
@@ -125,6 +173,16 @@ After done, manually unpack the `.deb` and check if the `.gpg` file is putting a
 ### Fork and clone it and do the changes
 
 *Also remember to push*
+
+### RPM signing secrets
+
+Configure the following GitHub Actions repository secrets before pushing a release tag:
+
+- `RPM_SIGNING_PRIVATE_KEY`: ASCII-armored private key for the existing RSA primary key (`1521F21900DB320195AFA3582BE833611FF60389`).
+- `RPM_SIGNING_PASSPHRASE`: its passphrase, if applicable.
+
+The private key is imported into a temporary GnuPG home during the signing step.
+The workflow signs and verifies the RPM before attesting the DEB and RPM and creating the draft release.
 
 ### Tag
 
