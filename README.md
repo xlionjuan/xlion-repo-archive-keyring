@@ -19,6 +19,8 @@ One line install command, `jq` is required.
 sudo apt-get update && sudo apt-get install -y jq && url=$(curl -s https://api.github.com/repos/xlionjuan/xlion-repo-archive-keyring/releases/latest | jq -r '.assets[] | select(.name | endswith(".deb")) | .browser_download_url') && tmpfile="/tmp/$(basename "$url")" && curl -L "$url" -o "$tmpfile" && sudo dpkg -i "$tmpfile"
 ```
 
+It will installed at `/usr/share/keyrings/xlion-repo.pgp`
+
 ### Fedora/RHEL and its vairent
 
 ```sh
@@ -31,7 +33,7 @@ sudo dnf install -y jq && url=$(curl -s https://api.github.com/repos/xlionjuan/x
 sudo zypper install -y jq && url=$(curl -s https://api.github.com/repos/xlionjuan/xlion-repo-archive-keyring/releases/latest | jq -r '.assets[] | select(.name | endswith(".rpm")) | .browser_download_url') && tmpfile="/tmp/$(basename "$url")" && curl -L "$url" -o "$tmpfile" && sudo rpm -Uvh "$tmpfile"
 ```
 
-Use the following key URL in the repository configuration:
+Use the following key URL in the RPM repository configuration:
 
 ```ini
 gpgkey=file:///usr/share/pki/rpm-gpg/RPM-GPG-KEY-xlion
